@@ -1,0 +1,78 @@
+server:
+  port: 8082
+
+spring:
+#  datasource:  # 配置中心拉取
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#    url: jdbc:mysql://192.168.52.128:3306/hmall
+#    username: root
+#    password: root
+  cloud:
+    sentinel:
+      transport:
+        dashboard: 192.168.52.128:8858
+        port: 8719
+      http-method-specify: true
+    openfeign:
+      lazy-attributes-resolution: true
+      okhttp:
+        enabled: true
+  rabbitmq:
+    host: 192.168.52.128
+    port: 5672
+    virtual-host: /hmall
+    username: hmall
+    password: hmall
+    listener:
+      simple:
+        prefetch: 1  # 每个消费者同时只能处理一条 (预取)
+
+feign:
+  sentinel:
+    enabled: true
+
+seata:
+  registry:
+    type: nacos
+    nacos:
+      server-addr: 192.168.52.128:8848
+      namespace: ""
+      group: DEFAULT_GROUP
+      application: seata
+      username: nacos
+      password: nacos
+  tx-service-group: hmall
+  service:
+    vgroup-mapping:
+      hmall: "default"
+  data-source-proxy-mode: AT
+
+#seata:
+#  enabled: true
+#  application-id: ${spring.application.name}
+#  data-source-proxy-mode: AT
+#  tx-service-group: hmall
+#  registry:
+#    type: file
+#  config:
+#    type: file
+#  service:
+#    vgroup-mapping:
+#      hmall: default
+#    grouplist:
+#      default: 192.168.52.128:8091
+#    enable-degrade: false
+#    disable-global-transaction: false
+
+em:
+  jwt:
+    location: classpath:JwtSignKey.jks
+    alias: signkey
+    password: 8A6284DB-FED3-2DEF-52C4-AFF877D27D4B
+    tokenTTL: 24h
+  db:
+    host: 192.168.52.128
+    port: 3306
+    data: hmall
+    user: root
+    pass: root

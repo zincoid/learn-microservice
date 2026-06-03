@@ -1,0 +1,2 @@
+《黑马程序员SpringCloud微服务开发与实战，java黑马商城项目微服务实战开发（涵盖MybatisPlus、Docker、MQ、ES、Redis高级等）》
+https://www.bilibili.com/video/BV1S142197x7 -> P22
