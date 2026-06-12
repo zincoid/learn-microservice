@@ -1,2 +1,2 @@
-com.emall.common.config.MvcConfig
-com.emall.common.config.MqConfig
+com.zincoid.common.config.MvcConfig
+com.zincoid.common.config.MqConfig

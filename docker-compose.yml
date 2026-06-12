@@ -1,0 +1,104 @@
+services:
+
+  mysql:
+    image: mysql
+    container_name: mysql
+    ports:
+      - "3306:3306"
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - "./mysql/conf:/etc/mysql/conf.d"
+      - "./mysql/data:/var/lib/mysql"
+      - "./mysql/init:/docker-entrypoint-initdb.d"
+    networks:
+      - mycloud
+
+  #  app:
+  #    build:
+  #      context: ./app
+  #      dockerfile: ./app/Dockerfile
+  #    container_name: app
+  #    ports:
+  #      - "8080:8080"
+  #    networks:
+  #      - mycloud
+  #    depends_on:
+  #      - mysql
+
+  #  nginx:
+  #    image: nginx
+  #    container_name: nginx
+  #    ports:
+  #      - "18080:18080"
+  #      - "18081:18081"
+  #    volumes:
+  #      - "./nginx/nginx.conf:/etc/nginx/nginx.conf"
+  #      - "./nginx/html:/usr/share/nginx/html"
+  #    networks:
+  #      - mycloud
+  #    depends_on:
+  #      - app
+
+  nacos:
+    image: nacos/nacos-server:v2.1.0-slim
+    container_name: nacos
+    ports:
+      - "8848:8848"
+      - "9848:9848"
+      - "9849:9849"
+    env_file:
+      - ./nacos/custom.env
+    networks:
+      - mycloud
+    depends_on:
+      - mysql
+      
+  sentinel:
+    image: bladex/sentinel-dashboard:1.8.8
+    container_name: sentinel
+    ports:
+      - "8719:8719"
+      - "8858:8858"
+    environment:
+      - JAVA_OPTS="-Dserver.port=8858 -Dcsp.sentinel.dashboard.server=localhost:8858 -Dproject.name=sentinel"
+      - TZ=Asia/Shanghai
+    networks:
+      - mycloud
+      
+  seata:
+    image: seataio/seata-server:1.7.1
+    container_name: seata
+    ports:
+      - "7091:7091"
+      - "8091:8091"
+    environment:
+      - SEATA_IP=192.168.52.128
+      - SEATA_PORT=8091
+    volumes:
+      - "./seata/config:/seata-server/resources"
+    networks:
+      - mycloud
+    depends_on:
+      - mysql
+      - nacos
+      
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: rabbitmq
+    ports:
+      - "15672:15672"
+      - "5672:5672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=rabbitmq
+      - RABBITMQ_DEFAULT_PASS=rabbitmq
+    volumes:
+      - "./rabbitmq/plugins:/plugins"
+      - "./rabbitmq/data:/var/lib/rabbitmq"
+    networks:
+      - mycloud
+
+networks:
+  mycloud:
+    name: mycloud
