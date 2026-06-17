@@ -12,5 +12,3 @@ em:
       - /main/**
       - /user/login
       - /user/register
-    includePaths:
-      - /**

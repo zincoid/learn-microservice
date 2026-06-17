@@ -3,12 +3,12 @@ spring:
     name: gateway
   cloud:
     nacos:
-      server-addr: 192.168.52.128
+      server-addr: 192.168.52.128:8848
 #      config:
 #        file-extension: yaml
 #        shared-configs:
 #          - data-id: xxx.yaml
-#    gateway:  # 从配置中心加载动态路由
+    gateway:  # 从配置中心加载动态路由
 #      routes:
 #        - id: main-service
 #          uri: lb://main-service
@@ -18,5 +18,5 @@ spring:
 #          uri: lb://user-service
 #          predicates:
 #            - Path=/user/**
-#      default-filters:
-#        - Authentication=1  # AuthenticationGatewayFilter Priority
+      default-filters:
+        - Auth=1  # AuthGatewayFilter Priority

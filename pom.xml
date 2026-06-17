@@ -13,8 +13,7 @@
     <groupId>com.zincoid</groupId>
     <artifactId>LearnMicroservice</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>EMall</name>
-    <description>EMall</description>
+    <name>LearnMicroservice</name>
 
     <modules>
         <module>api</module>

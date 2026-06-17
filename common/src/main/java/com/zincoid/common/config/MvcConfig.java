@@ -8,9 +8,8 @@ import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
-// @ConditionalOnProperty(name = "userInfoInterceptor.enabled", havingValue = "true")
-@ConditionalOnClass(DispatcherServlet.class)
-public class MvcConfig implements WebMvcConfigurer {
+@ConditionalOnClass(DispatcherServlet.class)  // 避免在网关中生效
+public class MvcConfig implements WebMvcConfigurer {  // 需自动配置
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {

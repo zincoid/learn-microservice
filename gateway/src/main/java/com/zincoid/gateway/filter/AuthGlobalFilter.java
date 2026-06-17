@@ -1,6 +1,5 @@
 package com.zincoid.gateway.filter;
 
-import cn.hutool.core.text.AntPathMatcher;
 import com.zincoid.common.exception.UnauthorizedException;
 import com.zincoid.gateway.config.AuthProperties;
 import com.zincoid.gateway.utils.JwtTool;
@@ -13,17 +12,17 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.http.server.reactive.ServerHttpResponse;
 import org.springframework.stereotype.Component;
+import org.springframework.util.AntPathMatcher;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
 import java.util.List;
 import java.util.Objects;
 
-// Filter方式1 GlobalFilter
 @Component
 @RequiredArgsConstructor
 @Slf4j
-public class AuthenticationGlobalFilter implements GlobalFilter, Ordered {
+public class AuthGlobalFilter implements GlobalFilter, Ordered {  // Filter 方式1 GlobalFilter
 
     private final AuthProperties authProperties;
     private final JwtTool jwtTool;
@@ -34,18 +33,18 @@ public class AuthenticationGlobalFilter implements GlobalFilter, Ordered {
         String ip = Objects.requireNonNull(exchange.getRequest().getRemoteAddress()).getHostString();
         log.info("[Authentication] {} - {}", ip, exchange.getRequest().getPath());
         ServerHttpRequest request = exchange.getRequest();
-        // 1.判断是否拦截
+        // 1. 判断是否拦截
         if (isExclude(request.getPath().toString())) {
             log.info("[Authentication] {} - 不拦截", request.getURI());
             return chain.filter(exchange);
         }
-        // 2.获取token
+        // 2. 获取 TOKEN
         String token = null;
         List<String> headers = request.getHeaders().get("authorization"); // token
         if (headers != null && !headers.isEmpty()) {
             token = headers.get(0);
         }
-        // 3.校验token
+        // 3. 校验 TOKEN
         Long userId;
         try {
             userId = jwtTool.parseToken(token);
@@ -56,14 +55,14 @@ public class AuthenticationGlobalFilter implements GlobalFilter, Ordered {
             return response.setComplete();
         }
         log.info("[Authentication] {} - 校验成功 (UserId: {})", request.getURI(), userId);
-        // 4.通过header传递用户id
+        // 4. 通过 header 传递用户 ID
         String userInfo = userId.toString();
-        ServerWebExchange exchange_new = exchange.mutate()
+        ServerWebExchange newExchange = exchange.mutate()
                 .request(builder -> builder.header("user-info", userInfo))
                 .build();
-        System.out.println(exchange_new.getRequest().getHeaders());
-        // 5.放行
-        return chain.filter(exchange_new);
+        System.out.println(newExchange.getRequest().getHeaders());
+        // 5. 放行
+        return chain.filter(newExchange);
     }
 
     private boolean isExclude(String path) {
@@ -78,5 +77,5 @@ public class AuthenticationGlobalFilter implements GlobalFilter, Ordered {
     @Override
     public int getOrder() { // Filter优先级
         return 0;
-    } // Filter优先级
+    }  // Filter 优先级
 }
