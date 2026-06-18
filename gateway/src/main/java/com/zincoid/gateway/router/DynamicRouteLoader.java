@@ -24,18 +24,19 @@ import java.util.concurrent.Executor;
 @RequiredArgsConstructor
 public class DynamicRouteLoader {
 
+    private static final String DATA_ID = "gateway-routes.json";
+    private static final String GROUP = "DEFAULT_GROUP";
+
     private final NacosConfigManager nacosConfigManager;
     private final RouteDefinitionWriter routeDefinitionWriter;
     private final ApplicationEventPublisher eventPublisher;
 
     private final Set<String> lastRouteIds = new HashSet<>();
-    private final String dataId = "gateway-routes.json";
-    private final String group = "DEFAULT_GROUP";
 
     @PostConstruct
     public void initRouteConfigListener() throws NacosException {
         String configs = nacosConfigManager.getConfigService()
-                .getConfigAndSignListener(dataId, group, 5000, new Listener() {
+                .getConfigAndSignListener(DATA_ID, GROUP, 5000, new Listener() {
                     @Override
                     public Executor getExecutor() {
                         return null;

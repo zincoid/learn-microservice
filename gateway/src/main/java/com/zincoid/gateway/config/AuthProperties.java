@@ -8,7 +8,7 @@ import java.util.List;
 
 @Data
 @Component
-@ConfigurationProperties(prefix = "em.auth")
+@ConfigurationProperties(prefix = "lm.auth")
 public class AuthProperties {  // 加载 yaml 配置的放行路径
 
     private List<String> excludePaths;

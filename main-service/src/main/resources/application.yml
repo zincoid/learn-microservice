@@ -2,7 +2,7 @@ server:
   port: 8081
 
 spring:
-#  datasource:  # 配置中心拉取
+#  datasource:  # 配置中心拉取JDBC配置
 #    driver-class-name: com.mysql.cj.jdbc.Driver
 #    url: jdbc:mysql://192.168.52.128:3306/learn_microservice
 #    username: root
@@ -47,27 +47,12 @@ seata:
       learn_microservice: "default"
   data-source-proxy-mode: AT
 
-#seata:
-#  enabled: true
-#  application-id: ${spring.application.name}
-#  data-source-proxy-mode: AT
-#  tx-service-group: learn_microservice
-#  registry:
-#    type: file
-#  config:
-#    type: file
-#  service:
-#    vgroup-mapping:
-#      learn_microservice: default
-#    grouplist:
-#      default: 192.168.52.128:8091
-#    enable-degrade: false
-#    disable-global-transaction: false
-
-em:
-  db:
-    host: 192.168.52.128
-    port: 3306
-    data: learn_microservice
-    user: root
-    pass: root
+#lm:
+#  db:  # 使用配置中心默认配置
+#    host: 192.168.52.128
+#    port: 3306
+#    data: learn_microservice
+#    user: root
+#    pass: root
+#  hot:  # 配置中心拉取热更配置
+#    version: Main-v1.0

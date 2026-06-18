@@ -6,8 +6,10 @@ import org.springframework.stereotype.Component;
 
 @Data
 @Component
-@ConfigurationProperties(prefix = "em.hot")
-public class HotProperties {  // 微服务名规则的配置文件支持配置自动热更 @Value方法的配置需加@RefreshScope注解
+@ConfigurationProperties(prefix = "lm.hot")
+public class HotProperties {
 
+    // 微服务特定命名规则配置文件支持自动热更
+    // @Value配置属性需加@RefreshScope注解
     String version;
 }

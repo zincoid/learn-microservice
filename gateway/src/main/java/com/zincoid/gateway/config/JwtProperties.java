@@ -7,7 +7,7 @@ import org.springframework.core.io.Resource;
 import java.time.Duration;
 
 @Data
-@ConfigurationProperties(prefix = "em.jwt")
+@ConfigurationProperties(prefix = "lm.jwt")
 public class JwtProperties { // 加载 yaml 配置的 jwt 信息
 
     private Resource location;

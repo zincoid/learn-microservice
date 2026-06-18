@@ -40,3 +40,19 @@
 
 ### 1. 快速入门
 
+![img_14.png](img_14.png)
+![img_15.png](img_15.png)
+![img_16.png](img_16.png)
+![img_17.png](img_17.png)
+![img_18.png](img_18.png)
+
+### 2. 配置热更
+
+![img_19.png](img_19.png)
+
+### 3. 动态路由
+
+![img_20.png](img_20.png)
+![img_21.png](img_21.png)
+![img_22.png](img_22.png)
+
