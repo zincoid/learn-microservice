@@ -6,8 +6,10 @@ import feign.RequestInterceptor;
 import feign.RequestTemplate;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
 @Slf4j
+@Configuration
 public class DefaultFeignConfig {
 
     // Feign 拦截器 - 微服务互相转发时传递信息
