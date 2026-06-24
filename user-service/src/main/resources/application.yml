@@ -45,7 +45,7 @@ seata:
   service:
     vgroup-mapping:
       learn_microservice: "default"
-  data-source-proxy-mode: AT
+  data-source-proxy-mode: AT  # XA
 
 lm:
   jwt:
