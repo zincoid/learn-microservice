@@ -1,19 +1,21 @@
-package com.zincoid.user.config;
+package com.zincoid.user.config.mq;
 
 import org.springframework.amqp.core.*;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 
+@Deprecated
 // @Configuration
 public class DirectConfig {
 
     @Bean
     public DirectExchange directExchange() {
+        // return new DirectExchange("learn_microservice.direct");
         return ExchangeBuilder.directExchange("learn_microservice.direct").build();
     }
 
     @Bean
     public Queue directQueue1() {
+        // return new Queue("direct.queue1");
         return QueueBuilder.durable("direct.queue1").build();
     }
 
@@ -29,6 +31,7 @@ public class DirectConfig {
 
     @Bean
     public Queue directQueue2() {
+        // return new Queue("direct.queue2");
         return QueueBuilder.durable("direct.queue2").build();
     }
 

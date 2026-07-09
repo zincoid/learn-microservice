@@ -25,7 +25,7 @@ spring:
     password: learn_microservice
     listener:
       simple:
-        prefetch: 1  # 每个消费者同时只能处理一条 (预取)
+        prefetch: 1
 
 feign:
   sentinel:

@@ -1,32 +1,22 @@
 package com.zincoid.main.controller;
 
-import com.zincoid.main.service.MainService;
+import com.zincoid.main.service.MqService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@RequestMapping("/main")
+@RequestMapping("/main/mq")
 @RestController
 @Slf4j
 @RequiredArgsConstructor
-public class MainController {
+public class MqController {
 
-    private final MainService mainService;
-
-    @GetMapping("/version")
-    public String version() {
-        return mainService.version();
-    }
-
-    @GetMapping("/_version")
-    public String _version() {
-        return mainService._version();
-    }
+    private final MqService mqService;
 
     @GetMapping("/send")
     public void send() {
-        mainService.send();
+        mqService.send();
     }
 }

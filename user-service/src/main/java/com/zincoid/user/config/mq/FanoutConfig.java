@@ -1,10 +1,11 @@
-package com.zincoid.user.config;
+package com.zincoid.user.config.mq;
 
 import org.springframework.amqp.core.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-@Configuration
+@Deprecated
+// @Configuration
 public class FanoutConfig {
 
     @Bean

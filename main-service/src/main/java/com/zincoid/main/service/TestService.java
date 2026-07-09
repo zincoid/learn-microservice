@@ -1,10 +1,8 @@
 package com.zincoid.main.service;
 
-public interface MainService {
+public interface TestService {
 
     String version();
 
     String _version();
-
-    void send();
 }
