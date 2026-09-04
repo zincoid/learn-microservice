@@ -26,6 +26,15 @@ spring:
     listener:
       simple:
         prefetch: 1
+    connection-timeout: 1s
+    template:
+      retry:
+        enabled: true
+        initial-interval: 1s
+        multiplier: 2
+        max-attempts: 3
+    publisher-confirm-type: correlated
+    publisher-returns: true
 
 feign:
   sentinel:

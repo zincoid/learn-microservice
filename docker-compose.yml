@@ -54,7 +54,7 @@ services:
       - mycloud
     depends_on:
       - mysql
-      
+
   sentinel:
     image: bladex/sentinel-dashboard:1.8.8
     container_name: sentinel
@@ -66,10 +66,11 @@ services:
       - TZ=Asia/Shanghai
     networks:
       - mycloud
-      
+
   seata:
     image: seataio/seata-server:1.7.1
     container_name: seata
+    restart: always
     ports:
       - "7091:7091"
       - "8091:8091"
@@ -83,10 +84,11 @@ services:
     depends_on:
       - mysql
       - nacos
-      
+
   rabbitmq:
     image: rabbitmq:4-management
     container_name: rabbitmq
+    hostname: rabbitmq
     ports:
       - "15672:15672"
       - "5672:5672"

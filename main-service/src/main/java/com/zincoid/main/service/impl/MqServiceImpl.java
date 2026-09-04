@@ -2,11 +2,19 @@ package com.zincoid.main.service.impl;
 
 import com.zincoid.main.service.MqService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.amqp.core.Message;
+import org.springframework.amqp.core.MessageBuilder;
+import org.springframework.amqp.core.MessageDeliveryMode;
+import org.springframework.amqp.rabbit.connection.CorrelationData;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
+import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class MqServiceImpl implements MqService {
@@ -15,6 +23,7 @@ public class MqServiceImpl implements MqService {
 
     @Override
     public void send() {
+        /* Basic Send */
         rabbitTemplate.convertAndSend("simple.queue","Hello, Spring AMQP!");
         for (int i = 0; i < 5; i++) rabbitTemplate.convertAndSend("work.queue", "This is Message " + i);
         rabbitTemplate.convertAndSend("learn_microservice.fanout", "","Hello, everyone!");
@@ -25,5 +34,28 @@ public class MqServiceImpl implements MqService {
         rabbitTemplate.convertAndSend("learn_microservice.topic", "china.news","中国新闻消息");
         rabbitTemplate.convertAndSend("learn_microservice.topic", "other.news","其他新闻消息");
         rabbitTemplate.convertAndSend("object.queue", Map.of("name", "Zincoid", "school", "DLUT"));
+
+        /* Advanced Send */
+        /* 发送者可靠性测试 */
+        CorrelationData cd = new CorrelationData(UUID.randomUUID().toString());
+        cd.getFuture().whenComplete((confirm, ex) -> {
+            if (ex != null) {
+                log.error("Error occurred: {}", ex.getMessage());
+            } else if (confirm.isAck()) {
+                log.info("Message sent successfully!");
+            } else {
+                log.warn("Message sent failed: {}", confirm.getReason());
+            }
+        });  // Confirm Callback: 路由目标或交换机填错等等可触发 Nack
+        rabbitTemplate.convertAndSend("learn_microservice.direct", "blue", "发送者可靠性测试", cd);
+
+        /* MQ 可靠性测试 */
+        // 非持久化在内存上限时会阻塞处理写入磁盘导致起伏
+        Message message = MessageBuilder
+                .withBody("MQ 可靠性测试".getBytes(StandardCharsets.UTF_8))
+                .setDeliveryMode(MessageDeliveryMode.PERSISTENT)
+                .build();
+        for (int i = 0; i < 1000000; i++)
+            rabbitTemplate.send("simple.queue", "blue", message);
     }
 }
