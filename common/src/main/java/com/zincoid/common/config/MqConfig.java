@@ -12,6 +12,8 @@ public class MqConfig {
 
     @Bean
     public MessageConverter messageConverter() {
-        return new Jackson2JsonMessageConverter();
+        Jackson2JsonMessageConverter converter = new Jackson2JsonMessageConverter();
+        converter.setCreateMessageIds(true);  // 自动创建消息 ID：可用于业务幂等消息过滤
+        return converter;
     }
 }

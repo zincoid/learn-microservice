@@ -47,15 +47,29 @@ public class MqServiceImpl implements MqService {
                 log.warn("Message sent failed: {}", confirm.getReason());
             }
         });  // Confirm Callback: 路由目标或交换机填错等等可触发 Nack
-        rabbitTemplate.convertAndSend("learn_microservice.direct", "blue", "发送者可靠性测试", cd);
+        rabbitTemplate.convertAndSend("learn_microservice.direct", "green", "发送者可靠性测试", cd);
 
         /* MQ 可靠性测试 */
-        // 非持久化在内存上限时会阻塞处理写入磁盘导致起伏
-        Message message = MessageBuilder
-                .withBody("MQ 可靠性测试".getBytes(StandardCharsets.UTF_8))
-                .setDeliveryMode(MessageDeliveryMode.PERSISTENT)
-                .build();
-        for (int i = 0; i < 1000000; i++)
-            rabbitTemplate.send("simple.queue", "blue", message);
+        // Message message = MessageBuilder
+        //         .withBody("MQ 可靠性测试".getBytes(StandardCharsets.UTF_8))
+        //         .setDeliveryMode(MessageDeliveryMode.PERSISTENT)
+        //         .build();
+        // for (int i = 0; i < 100000; i++)
+        //     rabbitTemplate.convertAndSend("simple.queue", message);
+
+        /* 消费者可靠性测试 */
+        rabbitTemplate.convertAndSend("simple.queue","消费者可靠性测试");
+        rabbitTemplate.convertAndSend("simple.queue","消费者可靠性测试");
+        rabbitTemplate.convertAndSend("simple.queue","消费者可靠性测试");
+
+        /* 延迟消息测试 */
+        rabbitTemplate.convertAndSend("normal.direct", "hi","延迟消息测试", message -> {
+            message.getMessageProperties().setExpiration("10000");  // 死信交换机
+            return message;
+        });
+        // rabbitTemplate.convertAndSend("delay.direct", "hi","延迟消息测试", message -> {
+        //     message.getMessageProperties().setDelay(10000);  // 延迟交换机（需要插件）
+        //     return message;
+        // });
     }
 }

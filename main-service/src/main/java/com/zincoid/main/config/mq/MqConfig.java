@@ -1,4 +1,4 @@
-package com.zincoid.user.config;
+package com.zincoid.main.config.mq;
 
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
@@ -14,7 +14,7 @@ public class MqConfig {
     private final RabbitTemplate rabbitTemplate;
 
     @PostConstruct
-    public void configureRabbitTemplate() {
+    public void configureRabbitTemplate() {  // 发送者确认： Return Callback
         rabbitTemplate.setReturnsCallback(returned -> {
             log.error("Return Callback from RabbitMQ...");
             log.error("Message: {}", returned.getMessage());

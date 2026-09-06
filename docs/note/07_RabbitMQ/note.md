@@ -68,5 +68,57 @@
 
 ### 1. 数据持久化
 
+- 消息非持久化特征：先存内存，上限时阻塞任务并写入磁盘；
+- 消息持久化特征：同时存内存和磁盘。
+
 ![img_25.png](img_25.png)
 ![img_26.png](img_26.png)
+
+### 2. Lazy Queue
+
+- 懒队列特征：只存磁盘，消费时才加载到内存。
+
+![img_27.png](img_27.png)
+![img_28.png](img_28.png)
+![img_29.png](img_29.png)
+
+## 07-09 消费者可靠性
+
+### 1. 消费者确认
+
+![img_30.png](img_30.png)
+![img_31.png](img_31.png)
+
+### 2. 消费者失败重试
+
+![img_32.png](img_32.png)
+![img_33.png](img_33.png)
+![img_34.png](img_34.png)
+
+### 3. 业务幂等性
+
+![img_35.png](img_35.png)
+
+#### I. 唯一消息ID
+
+![img_36.png](img_36.png)
+
+#### II. 业务判断
+
+![img_37.png](img_37.png)
+
+## 10-13 延迟消息
+
+### 1. 定义
+
+![img_38.png](img_38.png)
+
+### 2. 死信交换机
+
+![img_39.png](img_39.png)
+
+### 3. 延迟消息插件
+
+![img_40.png](img_40.png)
+![img_41.png](img_41.png)
+![img_42.png](img_42.png)
