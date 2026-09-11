@@ -101,6 +101,34 @@ services:
     networks:
       - mycloud
 
+  es:
+    image: elasticsearch:7.12.1
+    container_name: es
+    environment:
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      - "discovery.type=single-node"
+    volumes:
+      - "./es/data:/usr/share/elasticsearch/data:Z"
+      - "./es/plugins:/usr/share/elasticsearch/plugins:Z"
+    privileged: true
+    networks:
+      - mycloud
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+
+  kibana:
+    image: kibana:7.12.1
+    container_name: kibana
+    ports:
+      - "5601:5601"
+    environment:
+      - ELASTICSEARCH_HOSTS=http://es:9200
+    networks:
+      - mycloud
+    depends_on:
+      - es
+
 networks:
   mycloud:
     name: mycloud

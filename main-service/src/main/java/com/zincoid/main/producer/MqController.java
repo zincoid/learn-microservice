@@ -1,4 +1,4 @@
-package com.zincoid.main.controller;
+package com.zincoid.main.producer;
 
 import com.zincoid.main.service.MqService;
 import lombok.RequiredArgsConstructor;
