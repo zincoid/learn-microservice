@@ -1,0 +1,6 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${lm.db.host:192.168.52.128}:${lm.db.port:3306}/${lm.db.data:learn_microservice}
+    username: ${lm.db.user:root}
+    password: ${lm.db.pass:root}

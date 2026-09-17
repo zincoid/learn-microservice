@@ -22,6 +22,8 @@
         <module>gateway</module>
         <module>main-service</module>
         <module>user-service</module>
+        <module>mq-service</module>
+        <module>es-service</module>
     </modules>
 
     <properties>
@@ -32,6 +34,7 @@
         <hutool.version>5.8.11</hutool.version>
         <mysql.version>8.0.33</mysql.version>
         <druid.version>1.2.23</druid.version>
+        <elasticsearch.version>7.12.1</elasticsearch.version>
     </properties>
 
     <dependencies>
@@ -83,6 +86,11 @@
                 <groupId>com.alibaba</groupId>
                 <artifactId>druid</artifactId>
                 <version>${druid.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.elasticsearch.client</groupId>
+                <artifactId>elasticsearch-rest-high-level-client</artifactId>
+                <version>${elasticsearch.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

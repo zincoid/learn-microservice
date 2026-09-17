@@ -1,0 +1,26 @@
+[
+  {
+    "id": "main-service",
+    "uri": "lb://main-service",
+    "predicates": [
+      {
+        "name": "Path",
+        "args": {
+          "_genkey_0": "/main/**"
+        }
+      }
+    ]
+  },
+  {
+    "id": "user-service",
+    "uri": "lb://user-service",
+    "predicates": [
+      {
+        "name": "Path",
+        "args": {
+          "_genkey_0": "/user/**"
+        }
+      }
+    ]
+  }
+]
