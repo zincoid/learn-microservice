@@ -78,3 +78,29 @@
 
 ![img_24.png](img_24.png)
 ![img_25.png](img_25.png)
+![img_26.png](img_26.png)
+
+### 2. 叶子查询
+
+![img_27.png](img_27.png)
+![img_28.png](img_28.png)
+![img_29.png](img_29.png)
+
+### 3. 复合查询
+
+![img_30.png](img_30.png)
+![img_31.png](img_31.png)
+
+### 4. 排序分页
+
+![img_32.png](img_32.png)
+![img_33.png](img_33.png)
+
+### 5. 深度分页问题
+
+![img_34.png](img_34.png)
+![img_35.png](img_35.png)
+
+### 6. 高亮显示
+
+![img_36.png](img_36.png)

@@ -81,6 +81,9 @@ public class EsDocTests {
         BulkRequest request = new BulkRequest();
         request.add(new IndexRequest("message").id("1").source(JSONUtil.toJsonStr(MessageDoc.temp(1)), XContentType.JSON));
         request.add(new IndexRequest("message").id("2").source(JSONUtil.toJsonStr(MessageDoc.temp(2)), XContentType.JSON));
+        request.add(new IndexRequest("message").id("3").source(JSONUtil.toJsonStr(MessageDoc.temp(3)), XContentType.JSON));
+        request.add(new IndexRequest("message").id("4").source(JSONUtil.toJsonStr(MessageDoc.temp(4)), XContentType.JSON));
+        request.add(new IndexRequest("message").id("5").source(JSONUtil.toJsonStr(MessageDoc.temp(5)), XContentType.JSON));
         request.add(new UpdateRequest("message", "1").doc("name", "Mizuki"));
         request.add(new DeleteRequest("message", "2"));
         BulkResponse response = client.bulk(request, RequestOptions.DEFAULT);
