@@ -104,3 +104,43 @@
 ### 6. 高亮显示
 
 ![img_36.png](img_36.png)
+
+## 02-07 ~ 02-10 JavaRestClient查询
+
+### 1. 快速入门
+
+![img_37.png](img_37.png)
+![img_38.png](img_38.png)
+
+### 2. 构建查询条件
+
+![img_39.png](img_39.png)
+![img_40.png](img_40.png)
+![img_41.png](img_41.png)
+![img_42.png](img_42.png)
+
+### 3. 排序和分页
+
+![img_43.png](img_43.png)
+
+### 4. 高亮显示
+
+![img_44.png](img_44.png)
+![img_45.png](img_45.png)
+
+## 02-11 ~ 02-13 聚合
+
+### 1. 聚合的分类
+
+![img_46.png](img_46.png)
+
+### 2. DSL实现聚合
+
+![img_47.png](img_47.png)
+![img_48.png](img_48.png)
+![img_49.png](img_49.png)
+
+### 3. Java客户端实现聚合
+
+![img_50.png](img_50.png)
+![img_51.png](img_51.png)

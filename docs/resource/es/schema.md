@@ -234,3 +234,28 @@ GET /message/_search
 }
 }
 }
+
+# 聚合
+
+GET /message/_search
+{
+"query": {
+"match_all": {}
+},
+"size": 0,
+"aggs": {
+"user_aggs": {
+"terms": {
+"field": "name",
+"size": 10
+},
+"aggs": {
+"time_recent": {
+"max": {
+"field": "time"
+}
+}
+}
+}
+}
+}
