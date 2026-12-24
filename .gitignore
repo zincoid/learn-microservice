@@ -1,0 +1,16 @@
+# Maven 和 Java 构建输出
+target/
+/out/
+*.class
+*.log
+
+# IDEA 本机配置
+/.idea/
+*.iml
+
+# 本地环境变量和系统文件
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

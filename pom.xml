@@ -11,9 +11,9 @@
     </parent>
 
     <groupId>com.zincoid</groupId>
-    <artifactId>LearnMicroservice</artifactId>
+    <artifactId>learn-microservice</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>LearnMicroservice</name>
+    <name>learn-microservice</name>
 
     <modules>
         <module>api</module>

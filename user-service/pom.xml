@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>com.zincoid</groupId>
-        <artifactId>LearnMicroservice</artifactId>
+        <artifactId>learn-microservice</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
 
